@@ -50,7 +50,7 @@ describe("the history of a case", () => {
     render(<TimelineContainer caseId={12} />)
 
     expect(steps()).toEqual([
-      "Externe teammelding verwerken",
+      "Melding Extern Team verwerken",
       "Aanschrijving",
       "Debrief",
       "Bezoek",
