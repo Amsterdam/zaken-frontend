@@ -338,6 +338,7 @@ describe("the page to make a new case", () => {
     fireEvent.click(screen.getByLabelText("Ja, er is een advertentie"))
     type(/^Link 1/, "https://www.airbnb.nl/rooms/2")
     fireEvent.click(screen.getByLabelText(/^Betreft overlast/))
+    chooseSubject("Hotel")
     submit()
 
     await waitFor(() =>
@@ -356,7 +357,7 @@ describe("the page to make a new case", () => {
           },
         ],
         advertisements: [{ link: "https://www.airbnb.nl/rooms/2" }],
-        subject_ids: [],
+        subject_ids: [6],
       }),
     )
   })

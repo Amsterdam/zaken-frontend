@@ -395,11 +395,9 @@ const CreateForm: React.FC<Props> = ({ bagId, tonId }) => {
           name="subjects"
           label="Onderwerp(en)"
           options={toOptions(subjects?.results)}
-          registerOptions={
-            reasonName === REASON_EXTERN
-              ? undefined
-              : { required: "Kies ten minste één onderwerp." }
-          }
+          registerOptions={{
+            required: "Kies ten minste één onderwerp.",
+          }}
           shouldShow={hasTheme}
         />
         {hasTheme && reasonName !== REASON_EXTERN && (
