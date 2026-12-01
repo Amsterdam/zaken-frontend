@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react"
+import { caseTypesMap } from "@/components/CaseEventTimeline/config/eventTypes"
 import TimelineContainer from "../TimelineContainer"
 
 type Query = { data?: unknown[]; isError: boolean }
@@ -50,7 +51,7 @@ describe("the history of a case", () => {
     render(<TimelineContainer caseId={12} />)
 
     expect(steps()).toEqual([
-      "Melding Extern Team verwerken",
+      `${caseTypesMap.EXTERNAL_TEAM_REPORT}`,
       "Aanschrijving",
       "Debrief",
       "Bezoek",
