@@ -116,7 +116,6 @@ const ScheduleForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       onSubmit={onSubmit}
       submitText="Bezoek inplannen"
       isPending={isPending}
-      newLayout
     >
       <SelectControl<FormValues>
         name="week_segment"

@@ -88,7 +88,6 @@ const DebriefCreateForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       onSubmit={onSubmit}
       submitText="Terugkoppeling toevoegen"
       isPending={isPending}
-      newLayout
     >
       <RadioControl<FormValues>
         name="violation"

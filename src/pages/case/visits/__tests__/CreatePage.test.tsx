@@ -14,6 +14,8 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1, name: "Vakantieverhuur" },
       address: {
+        bag_id: "0363010000000001",
+        full_address: "Amstel 1-H, 1011PN Amsterdam",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -74,6 +76,34 @@ const type = (label: RegExp, value: string) =>
 describe("the page to add the result of a visit by hand", () => {
   beforeEach(() => {
     createVisit.mockReset().mockResolvedValue({})
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+    // There is nothing to show beside the form.
+    expect(screen.queryByRole("complementary")).toBeNull()
+  })
+
+  it("warns above the form that it should not be used", () => {
+    renderPage()
+
+    const warning = screen.getByRole("heading", {
+      level: 2,
+      name: /Dit formulier niet gebruiken/,
+    })
+    expect(
+      warning.compareDocumentPosition(
+        screen.getByLabelText(/^Toezichthouder 1/),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
   })
 
   it("warns not to use it, and starts at the current time", () => {
