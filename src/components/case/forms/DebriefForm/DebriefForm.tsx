@@ -118,7 +118,7 @@ const DebriefCreateForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
           <CheckboxControl<FormValues>
             name="nuisance_detected"
             label="Overlast geconstateerd"
-            description="Vink aan als er overlast is geconstateerd, zoals geluid, lawaai, stank en vuil."
+            description="Bijvoorbeeld geluid, stank of vuil."
           />
         </FieldSet>
       )}

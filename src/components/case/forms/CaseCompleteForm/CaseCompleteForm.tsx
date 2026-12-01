@@ -63,6 +63,7 @@ const CaseCompleteForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       onSubmit={onSubmit}
       submitText="Zaak afronden"
       isPending={isPending}
+      newLayout
     >
       <RadioControl<FormValues>
         name="reason"
