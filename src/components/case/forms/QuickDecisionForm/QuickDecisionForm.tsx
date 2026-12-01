@@ -7,9 +7,9 @@ import {
 } from "@/api/hooks"
 import { CaseFormPage } from "@/components/case/CaseFormPage/CaseFormPage"
 import { useAfterCaseFormSubmit } from "../useAfterCaseFormSubmit"
-import DecisionHeader, {
+import DecisionSummon, {
   type Workflow,
-} from "../DecisionForm/components/DecisionHeader"
+} from "../DecisionForm/components/DecisionSummon"
 
 type Props = {
   id: components["schemas"]["CaseDetail"]["id"]
@@ -26,7 +26,7 @@ type FormValues = {
  * ("snel besluit").
  */
 const QuickDecisionForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
-  const { data: caseItem } = useCase(id)
+  const { data: caseItem, isLoading } = useCase(id)
   const { data: types } = useQuickDecisionTypes(caseItem?.theme.id)
   const { mutateAsync: createQuickDecision, isPending } =
     useCreateQuickDecision(id)
@@ -58,11 +58,12 @@ const QuickDecisionForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
-      intro={
-        <DecisionHeader
+      aside={
+        <DecisionSummon
           caseId={id}
           caseUserTaskId={caseUserTaskId}
           workflows={(caseItem?.workflows ?? []) as unknown as Workflow[]}
+          isLoadingCase={isLoading}
         />
       }
     >

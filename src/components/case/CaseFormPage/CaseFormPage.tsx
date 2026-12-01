@@ -5,9 +5,7 @@ import {
   type UseFormReturn,
 } from "react-hook-form"
 import { useNavigate } from "react-router"
-import { InfoIcon } from "@amsterdam/design-system-react-icons"
 import { useCase } from "@/api/hooks"
-import { Card } from "@/components/Card/Card"
 import { CaseAddress } from "@/components/case/CaseAddress/CaseAddress"
 import { FormPage } from "@/components/FormPage/FormPage"
 import CaseSummary from "./CaseSummary"
@@ -25,10 +23,10 @@ type Props<T extends FieldValues> = {
   /** What to know before filling in the form, above the white area. */
   intro?: ReactNode
   /**
-   * What to know before filling in the form, beside it. With it
-   * the page has the address beside the title instead of the summary.
+   * What helps to fill in the form (one or more Cards), beside it. With it the
+   * page has the address beside the title instead of the summary.
    */
-  explanation?: ReactNode
+  aside?: ReactNode
   /** The fields of the form (@amsterdam/ee-ads-rhf). */
   children: ReactNode
 }
@@ -40,7 +38,7 @@ type Props<T extends FieldValues> = {
 export function CaseFormPage<T extends FieldValues>({
   id,
   submitText = "Resultaat verwerken",
-  explanation,
+  aside,
   ...formPage
 }: Props<T>) {
   const navigate = useNavigate()
@@ -50,16 +48,12 @@ export function CaseFormPage<T extends FieldValues>({
     <FormPage
       {...formPage}
       submitText={submitText}
-      {...(explanation
+      {...(aside
         ? {
             titleAside: (
               <CaseAddress address={caseItem?.address} isLoading={isLoading} />
             ),
-            aside: (
-              <Card title="Uitleg" icon={InfoIcon} headingLevel={2}>
-                {explanation}
-              </Card>
-            ),
+            aside,
             span: "all",
           }
         : { summary: <CaseSummary id={id} /> })}

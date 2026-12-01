@@ -5,7 +5,11 @@ import {
   FieldSet,
   Paragraph,
 } from "@amsterdam/design-system-react"
-import { PlusIcon, DeleteIcon } from "@amsterdam/design-system-react-icons"
+import {
+  DeleteIcon,
+  InfoIcon,
+  PlusIcon,
+} from "@amsterdam/design-system-react-icons"
 import {
   RadioControl,
   SelectControl,
@@ -14,6 +18,7 @@ import {
 } from "@amsterdam/ee-ads-rhf"
 import { useCreateSummon, useSummonTypesByTaskId } from "@/api/hooks"
 import { PERSON_ROLE_MAP } from "@/components/CaseEventTimeline/utils/renderValue.formatters"
+import { Card } from "@/components/Card/Card"
 import { CaseFormPage } from "@/components/case/CaseFormPage/CaseFormPage"
 import { useAfterCaseFormSubmit } from "../useAfterCaseFormSubmit"
 import {
@@ -114,13 +119,15 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
-      explanation={
-        <Column>
-          <Paragraph>
-            Vul dit formulier pas in als de brief is verstuurd.
-          </Paragraph>
-          <MultipleSummonsHelp />
-        </Column>
+      aside={
+        <Card title="Uitleg" icon={InfoIcon} headingLevel={2}>
+          <Column>
+            <Paragraph>
+              Vul dit formulier pas in als de brief is verstuurd.
+            </Paragraph>
+            <MultipleSummonsHelp />
+          </Column>
+        </Card>
       }
     >
       <SelectControl<FormValues>

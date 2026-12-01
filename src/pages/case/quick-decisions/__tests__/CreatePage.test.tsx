@@ -20,6 +20,7 @@ vi.mock("@/api/hooks", () => ({
         suffix_letter: null,
         suffix: "H",
         postal_code: "1011PN",
+        bag_id: "0363010000000001",
         full_address: "Amstel 1-H, 1011PN Amsterdam",
       },
       workflows: [
