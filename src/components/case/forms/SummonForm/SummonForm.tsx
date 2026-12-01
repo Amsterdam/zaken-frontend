@@ -114,11 +114,13 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
-      intro={
-        <Paragraph>
-          Meld welke aanschrijving is opgesteld en voor wie. Doe dit nadat de
-          brief daadwerkelijk verstuurd is.
-        </Paragraph>
+      explanation={
+        <Column>
+          <Paragraph>
+            Vul dit formulier pas in als de brief is verstuurd.
+          </Paragraph>
+          <MultipleSummonsHelp />
+        </Column>
       }
     >
       <SelectControl<FormValues>
@@ -133,7 +135,6 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
         ]}
         registerOptions={{ required: "Kies een aanschrijving." }}
       />
-      <MultipleSummonsHelp />
       <TextInputControl<FormValues>
         name="number_of_accommodations"
         label="Aantal gesloten logiesverblijven"
