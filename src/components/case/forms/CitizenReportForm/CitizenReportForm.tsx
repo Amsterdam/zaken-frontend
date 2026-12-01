@@ -65,6 +65,7 @@ const CitizenReportForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
+      newLayout
     >
       <ReportFields
         control={controlOf(form.control)}

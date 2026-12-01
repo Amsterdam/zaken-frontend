@@ -16,6 +16,8 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1, name: themeName },
       address: {
+        bag_id: "0363010000000001",
+        full_address: "Amstel 1-H, 1011PN Amsterdam",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -94,6 +96,20 @@ describe("the page to plan a visit", () => {
     createSchedule.mockReset().mockResolvedValue({})
   })
 
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+    // There is nothing to show beside the form.
+    expect(screen.queryByRole("complementary")).toBeNull()
+  })
+
   it("starts empty, and lists what is wrong when saved so", async () => {
     renderPage()
 
@@ -106,7 +122,7 @@ describe("the page to plan a visit", () => {
     for (const message of [
       "Kies de dagen.",
       "Kies een dagdeel.",
-      "Kies vanaf wanneer het bezoek gelopen kan worden.",
+      "Kies vanaf wanneer het bezoek kan plaatsvinden.",
       "Kies een urgentie.",
     ]) {
       expect(await screen.findByRole("link", { name: message })).toBeTruthy()
@@ -117,9 +133,9 @@ describe("the page to plan a visit", () => {
   it("plans a visit from today, and goes back to the case", async () => {
     renderPage()
     choose(/^Op welke dagen/, "2")
-    choose(/^Tijdens welk dagdeel/, "2")
-    fireEvent.click(screen.getByLabelText("Vanaf vandaag"))
-    choose(/^Wat is de urgentie/, "2")
+    choose(/^Op welk dagdeel/, "2")
+    fireEvent.click(screen.getByLabelText("Vandaag"))
+    choose(/^Hoe urgent is het bezoek/, "2")
     submit()
 
     await waitFor(() =>
@@ -141,13 +157,13 @@ describe("the page to plan a visit", () => {
   it("plans a visit from a date, that starts on today", async () => {
     renderPage()
     choose(/^Op welke dagen/, "1")
-    choose(/^Tijdens welk dagdeel/, "1")
+    choose(/^Op welk dagdeel/, "1")
     expect(date()).toBeNull()
 
-    fireEvent.click(screen.getByLabelText("Vanaf een specifieke datum"))
+    fireEvent.click(screen.getByLabelText("Een andere datum"))
     await waitFor(() => expect(date()?.value).toBe(inDays(0)))
 
-    choose(/^Wat is de urgentie/, "1")
+    choose(/^Hoe urgent is het bezoek/, "1")
     fireEvent.change(date() as HTMLElement, { target: { value: inDays(-1) } })
     fireEvent.change(screen.getByLabelText(/^Korte toelichting/), {
       target: { value: "Bel eerst aan bij de buren." },
@@ -176,11 +192,11 @@ describe("the page to plan a visit", () => {
     renderPage()
 
     await waitFor(() => expect(select(/^Op welke dagen/).value).toBe("1"))
-    expect(select(/^Tijdens welk dagdeel/).value).toBe("1")
-    expect(select(/^Wat is de urgentie/).value).toBe("3")
-    expect(
-      screen.getByLabelText<HTMLInputElement>("Vanaf vandaag").checked,
-    ).toBe(true)
+    expect(select(/^Op welk dagdeel/).value).toBe("1")
+    expect(select(/^Hoe urgent is het bezoek/).value).toBe("3")
+    expect(screen.getByLabelText<HTMLInputElement>("Vandaag").checked).toBe(
+      true,
+    )
     submit()
 
     await waitFor(() => expect(createSchedule).toHaveBeenCalled())

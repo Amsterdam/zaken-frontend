@@ -120,25 +120,25 @@ const ScheduleForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
     >
       <SelectControl<FormValues>
         name="week_segment"
-        label="Op welke dagen kan het bezoek het beste worden ingepland?"
+        label="Op welke dagen kan het bezoek het beste plaatsvinden?"
         options={toOptions(scheduleTypes?.week_segments)}
         registerOptions={{ required: "Kies de dagen." }}
       />
       <SelectControl<FormValues>
         name="day_segment"
-        label="Tijdens welk dagdeel kan het bezoek het beste worden ingepland?"
+        label="Op welk dagdeel kan het bezoek het beste plaatsvinden?"
         options={toOptions(scheduleTypes?.day_segments)}
         registerOptions={{ required: "Kies een dagdeel." }}
       />
       <RadioControl<FormValues>
         name="visit_from"
-        label="Wanneer kan het bezoek het beste gelopen worden?"
+        label="Vanaf wanneer kan het bezoek plaatsvinden?"
         options={[
-          { label: "Vanaf vandaag", value: FROM_TODAY },
-          { label: "Vanaf een specifieke datum", value: FROM_DATE },
+          { label: "Vandaag", value: FROM_TODAY },
+          { label: "Een andere datum", value: FROM_DATE },
         ]}
         registerOptions={{
-          required: "Kies vanaf wanneer het bezoek gelopen kan worden.",
+          required: "Kies vanaf wanneer het bezoek kan plaatsvinden.",
           // A date to start from, as in the dialog that changes the planning.
           onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
             if (
@@ -152,7 +152,7 @@ const ScheduleForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       />
       <DateControl<FormValues>
         name="visit_from_date"
-        label="Vanaf welke datum kan het bezoek ingepland worden?"
+        label="Vanaf welke datum?"
         min={today}
         registerOptions={{
           required: "Vul een datum in.",
@@ -163,8 +163,8 @@ const ScheduleForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       />
       <SelectControl<FormValues>
         name="priority"
-        label="Wat is de urgentie voor het bezoek?"
-        description="Kies een hoge urgentie als er nu toeristen aanwezig zijn; kies machtiging als het bezoek voorrang krijgt vanwege een machtiging."
+        label="Hoe urgent is het bezoek?"
+        description="Kies een hoge urgentie als er nu toeristen zijn. Kies machtiging als er een machtiging is waardoor het bezoek voorrang krijgt."
         options={toOptions(scheduleTypes?.priorities)}
         registerOptions={{ required: "Kies een urgentie." }}
       />

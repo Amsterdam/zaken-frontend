@@ -116,7 +116,7 @@ const UpdateScheduleDialog: React.FC<Props> = ({
         {/* First the urgency: that is where the button to this dialog is. */}
         <SelectControl<FormValues>
           name="priority"
-          label="Wat is de urgentie voor het bezoek?"
+          label="Hoe urgent is het bezoek?"
           options={toOptions(scheduleTypes.priorities)}
           registerOptions={{ required: "Kies een urgentie." }}
           className={styles.select}
@@ -125,7 +125,7 @@ const UpdateScheduleDialog: React.FC<Props> = ({
         />
         <SelectControl<FormValues>
           name="week_segment"
-          label="Op welke dagen kan het bezoek het beste worden ingepland?"
+          label="Op welke dagen kan het bezoek het beste plaatsvinden?"
           options={toOptions(scheduleTypes.week_segments)}
           registerOptions={{ required: "Kies de dagen." }}
           className={styles.select}
@@ -133,7 +133,7 @@ const UpdateScheduleDialog: React.FC<Props> = ({
         />
         <SelectControl<FormValues>
           name="day_segment"
-          label="Tijdens welk dagdeel kan het bezoek het beste worden ingepland?"
+          label="Op welk dagdeel kan het bezoek het beste plaatsvinden?"
           options={toOptions(scheduleTypes.day_segments)}
           registerOptions={{ required: "Kies een dagdeel." }}
           className={styles.select}
@@ -141,10 +141,10 @@ const UpdateScheduleDialog: React.FC<Props> = ({
         />
         <RadioControl<FormValues>
           name="visit_from"
-          label="Wanneer kan het bezoek het beste gelopen worden?"
+          label="Vanaf wanneer kan het bezoek plaatsvinden?"
           options={[
-            { label: "Vanaf vandaag", value: FROM_TODAY },
-            { label: "Vanaf een specifieke datum", value: FROM_DATE },
+            { label: "Vandaag", value: FROM_TODAY },
+            { label: "Een andere datum", value: FROM_DATE },
           ]}
           registerOptions={{
             required: "Maak een keuze.",
@@ -164,7 +164,7 @@ const UpdateScheduleDialog: React.FC<Props> = ({
         />
         <DateControl<FormValues>
           name="visit_from_date"
-          label="Vanaf welke datum kan het bezoek ingepland worden?"
+          label="Vanaf welke datum?"
           min={today}
           registerOptions={{
             required: "Vul een datum in.",
