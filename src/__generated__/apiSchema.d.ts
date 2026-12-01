@@ -1841,9 +1841,10 @@ export interface components {
          *     * `GENERIC_TASK` - GENERIC_TASK
          *     * `SCHEDULE` - SCHEDULE
          *     * `CITIZEN_REPORT` - CITIZEN_REPORT
+         *     * `EXTERNAL_TEAM_REPORT` - EXTERNAL_TEAM_REPORT
          * @enum {string}
          */
-        CaseEventTypeEnum: "DEBRIEFING" | "VISIT" | "CASE" | "CASE_CLOSE" | "SUMMON" | "GENERIC_TASK" | "SCHEDULE" | "CITIZEN_REPORT";
+        CaseEventTypeEnum: "DEBRIEFING" | "VISIT" | "CASE" | "CASE_CLOSE" | "SUMMON" | "GENERIC_TASK" | "SCHEDULE" | "CITIZEN_REPORT" | "EXTERNAL_TEAM_REPORT";
         CaseFileProcessResult: {
             result: {
                 [key: string]: unknown;
@@ -2142,6 +2143,7 @@ export interface components {
         ExternalTeamReportCase: {
             readonly id: number;
             advertisements?: components["schemas"]["Advertisement"][];
+            case_user_task_id?: string;
             reporter_name?: string | null;
             reporter_team_name?: string | null;
             reporter_phone?: string | null;
