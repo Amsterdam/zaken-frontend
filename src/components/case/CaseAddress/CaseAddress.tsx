@@ -17,7 +17,7 @@ export function CaseAddress({ address, isLoading }: Props) {
       </Skeleton>
     )
   }
-  if (!address?.full_address || !address.bag_id) return null
+  if (!address?.full_address) return null
 
   return (
     <Row gap="x-small" alignVertical="center">

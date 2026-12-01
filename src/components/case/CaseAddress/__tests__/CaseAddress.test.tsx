@@ -53,10 +53,6 @@ describe("CaseAddress", () => {
   it.each([
     ["while loading", { address, isLoading: true }],
     ["without an address", { address: undefined, isLoading: false }],
-    [
-      "without a BAG id",
-      { address: { ...address, bag_id: "" }, isLoading: false },
-    ],
   ])("shows no link and no button %s", (_, props) => {
     renderAddress(props)
 

@@ -27,6 +27,11 @@ type Props<T extends FieldValues> = {
    * page has the address beside the title instead of the summary.
    */
   aside?: ReactNode
+  /**
+   * The same layout for a form without an aside. Goes away (as does the
+   * summary) when all forms about a case have it.
+   */
+  newLayout?: boolean
   /** The fields of the form (@amsterdam/ee-ads-rhf). */
   children: ReactNode
 }
@@ -39,6 +44,7 @@ export function CaseFormPage<T extends FieldValues>({
   id,
   submitText = "Resultaat verwerken",
   aside,
+  newLayout = aside !== undefined,
   ...formPage
 }: Props<T>) {
   const navigate = useNavigate()
@@ -48,13 +54,14 @@ export function CaseFormPage<T extends FieldValues>({
     <FormPage
       {...formPage}
       submitText={submitText}
-      {...(aside
+      {...(newLayout
         ? {
             titleAside: (
               <CaseAddress address={caseItem?.address} isLoading={isLoading} />
             ),
             aside,
-            span: "all",
+            // The fields are about as wide without an aside as with one.
+            span: aside ? "all" : { narrow: 4, medium: 8, wide: 8 },
           }
         : { summary: <CaseSummary id={id} /> })}
       onCancel={() => navigate(`/zaken/${id}`)}
