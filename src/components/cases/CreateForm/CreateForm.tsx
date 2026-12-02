@@ -400,7 +400,7 @@ const CreateForm: React.FC<Props> = ({ bagId, tonId }) => {
           }}
           shouldShow={hasTheme}
         />
-        {hasTheme && reasonName !== REASON_EXTERN && (
+        {hasTheme && (
           <>
             <Label>Ander thema</Label>
             <CheckboxControl<FormValues>
