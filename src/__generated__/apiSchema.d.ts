@@ -1724,6 +1724,7 @@ export interface components {
             readonly tags: components["schemas"]["Tag"][];
             tag_ids?: (number | null)[];
             citizen_reports?: components["schemas"]["CitizenReportCase"][];
+            external_team_reports?: components["schemas"]["ExternalTeamReportCase"][];
             advertisements?: components["schemas"]["Advertisement"][];
             housing_corporation?: number;
             readonly state: string;
@@ -1840,9 +1841,10 @@ export interface components {
          *     * `GENERIC_TASK` - GENERIC_TASK
          *     * `SCHEDULE` - SCHEDULE
          *     * `CITIZEN_REPORT` - CITIZEN_REPORT
+         *     * `EXTERNAL_TEAM_REPORT` - EXTERNAL_TEAM_REPORT
          * @enum {string}
          */
-        CaseEventTypeEnum: "DEBRIEFING" | "VISIT" | "CASE" | "CASE_CLOSE" | "SUMMON" | "GENERIC_TASK" | "SCHEDULE" | "CITIZEN_REPORT";
+        CaseEventTypeEnum: "DEBRIEFING" | "VISIT" | "CASE" | "CASE_CLOSE" | "SUMMON" | "GENERIC_TASK" | "SCHEDULE" | "CITIZEN_REPORT" | "EXTERNAL_TEAM_REPORT";
         CaseFileProcessResult: {
             result: {
                 [key: string]: unknown;
@@ -2138,6 +2140,20 @@ export interface components {
          * @enum {string}
          */
         EnergieTypeEnum: "label" | "index" | "bouwjaar";
+        ExternalTeamReportCase: {
+            readonly id: number;
+            advertisements?: components["schemas"]["Advertisement"][];
+            case_user_task_id?: string;
+            reporter_name?: string | null;
+            reporter_team_name?: string | null;
+            reporter_phone?: string | null;
+            reporter_email?: string | null;
+            advertisement_linklist?: string[] | null;
+            description_external_team_report?: string | null;
+            nuisance?: boolean;
+            /** Format: date-time */
+            readonly date_added: string;
+        };
         Feedback: {
             feedback: string;
             url: string;
@@ -3180,6 +3196,7 @@ export interface components {
             readonly tags?: components["schemas"]["Tag"][];
             tag_ids?: (number | null)[];
             citizen_reports?: components["schemas"]["CitizenReportCase"][];
+            external_team_reports?: components["schemas"]["ExternalTeamReportCase"][];
             advertisements?: components["schemas"]["Advertisement"][];
             housing_corporation?: number;
             readonly state?: string;

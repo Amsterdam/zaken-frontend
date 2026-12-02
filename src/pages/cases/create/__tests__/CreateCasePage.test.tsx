@@ -14,6 +14,7 @@ const reasonsByTheme: Record<number, { id: number; name: string }[]> = {
     { id: 10, name: "SIG melding" },
     { id: 11, name: "Project" },
     { id: 12, name: "Digitaal toezicht" },
+    { id: 13, name: "Extern Team" },
   ],
   2: [
     { id: 20, name: "MMA" },
@@ -309,6 +310,52 @@ describe("the page to make a new case", () => {
           },
         ],
         advertisements: [{ link: "https://www.airbnb.nl/rooms/1" }],
+        subject_ids: [6],
+      }),
+    )
+  })
+
+  it("makes an external team case with its report details and advertisement", async () => {
+    renderPage()
+    fireEvent.click(screen.getByLabelText("Vakantieverhuur"))
+    fireEvent.click(await screen.findByLabelText("Extern Team"))
+
+    expect(screen.queryByLabelText("Is de melder anoniem?")).toBeNull()
+    expect(screen.queryByLabelText("SIG-nummer")).toBeNull()
+    expect(
+      screen.getByLabelText(/^Telefoonnummer melder \(niet verplicht\)/),
+    ).toBeTruthy()
+    expect(
+      screen.getByLabelText(/^E-mailadres melder \(niet verplicht\)/),
+    ).toBeTruthy()
+    type(/^Teamnaam melder/, "Team B&B")
+    type(/^Naam melder/, "Jan Jansen")
+    type(/^Telefoonnummer melder/, "0612345678")
+    type(/^E-mailadres melder/, "jan@example.nl")
+    type(/^Korte samenvatting van de melding/, "Toeristen met koffers.")
+    expect(screen.getByText("Is er een advertentie bekend?")).toBeTruthy()
+    fireEvent.click(screen.getByLabelText("Ja, er is een advertentie"))
+    type(/^Link 1/, "https://www.airbnb.nl/rooms/2")
+    fireEvent.click(screen.getByLabelText(/^De melding gaat over overlast/))
+    chooseSubject("Hotel")
+    submit()
+
+    await waitFor(() =>
+      expect(createCase).toHaveBeenCalledWith({
+        bag_id: BAG_ID,
+        theme_id: 1,
+        reason_id: 13,
+        external_team_reports: [
+          {
+            reporter_team_name: "Team B&B",
+            reporter_name: "Jan Jansen",
+            reporter_phone: "0612345678",
+            reporter_email: "jan@example.nl",
+            description_external_team_report: "Toeristen met koffers.",
+            nuisance: true,
+          },
+        ],
+        advertisements: [{ link: "https://www.airbnb.nl/rooms/2" }],
         subject_ids: [6],
       }),
     )

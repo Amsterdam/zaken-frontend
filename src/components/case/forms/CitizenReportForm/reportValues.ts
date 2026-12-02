@@ -4,8 +4,9 @@ export const YES = "yes"
 export const NO = "no"
 type YesNo = "" | typeof YES | typeof NO
 
-/** The report of a citizen (a SIG report), as filled in. */
+/** The report details shared by SIG and external-team forms. */
 export type ReportValues = {
+  external_team_name: string
   reporter_anonymous: YesNo
   reporter_name: string
   reporter_phone: string
@@ -22,6 +23,7 @@ export type AdvertisementValues = {
 }
 
 export const emptyReportValues: ReportValues = {
+  external_team_name: "",
   reporter_anonymous: "",
   reporter_name: "",
   reporter_phone: "",
@@ -60,6 +62,19 @@ export const toCitizenReport = (values: ReportValues) => ({
   }),
   identification: Number(values.identification),
   description_citizenreport: values.description_citizenreport,
+  nuisance: values.nuisance,
+})
+
+/** An external-team report as the backend takes it. */
+export const toExternalTeamReport = (values: ReportValues) => ({
+  reporter_team_name: values.external_team_name.trim(),
+  reporter_name: values.reporter_name.trim(),
+  ...optional("reporter_phone", values.reporter_phone),
+  ...optional("reporter_email", values.reporter_email),
+  ...optional(
+    "description_external_team_report",
+    values.description_citizenreport,
+  ),
   nuisance: values.nuisance,
 })
 

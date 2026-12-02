@@ -41,10 +41,12 @@ import {
   type ReportValues,
   toAdvertisements,
   toCitizenReport,
+  toExternalTeamReport,
   YES,
 } from "@/components/case/forms/CitizenReportForm/reportValues"
 import {
   REASON_DIGITAL_SURVEILLANCE,
+  REASON_EXTERN,
   REASON_MMA,
   REASON_PROJECT,
   REASON_SIG,
@@ -217,6 +219,9 @@ const CreateForm: React.FC<Props> = ({ bagId, tonId }) => {
         ...(reasonName === REASON_SIG && {
           citizen_reports: [toCitizenReport(values)],
         }),
+        ...(reasonName === REASON_EXTERN && {
+          external_team_reports: [toExternalTeamReport(values)],
+        }),
         ...(values.housing_corporation !== "" && {
           housing_corporation: Number(values.housing_corporation),
         }),
@@ -339,10 +344,11 @@ const CreateForm: React.FC<Props> = ({ bagId, tonId }) => {
           registerOptions={{ required: "Kies een aanleiding." }}
           shouldShow={hasTheme}
         />
-        {reasonName === REASON_SIG && (
+        {(reasonName === REASON_SIG || reasonName === REASON_EXTERN) && (
           <ReportFields
             control={controlOf(form.control)}
             asksNuisance={themeName === "Vakantieverhuur"}
+            variant={reasonName === REASON_EXTERN ? "external" : "sig"}
           />
         )}
         <SelectControl<FormValues>
