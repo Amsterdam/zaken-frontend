@@ -5,7 +5,11 @@ import {
   FieldSet,
   Paragraph,
 } from "@amsterdam/design-system-react"
-import { PlusIcon, DeleteIcon } from "@amsterdam/design-system-react-icons"
+import {
+  DeleteIcon,
+  InfoIcon,
+  PlusIcon,
+} from "@amsterdam/design-system-react-icons"
 import {
   RadioControl,
   SelectControl,
@@ -14,6 +18,7 @@ import {
 } from "@amsterdam/ee-ads-rhf"
 import { useCreateSummon, useSummonTypesByTaskId } from "@/api/hooks"
 import { PERSON_ROLE_MAP } from "@/components/CaseEventTimeline/utils/renderValue.formatters"
+import { Card } from "@/components/Card/Card"
 import { CaseFormPage } from "@/components/case/CaseFormPage/CaseFormPage"
 import { useAfterCaseFormSubmit } from "../useAfterCaseFormSubmit"
 import {
@@ -114,11 +119,15 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
-      intro={
-        <Paragraph>
-          Meld welke aanschrijving is opgesteld en voor wie. Doe dit nadat de
-          brief daadwerkelijk verstuurd is.
-        </Paragraph>
+      aside={
+        <Card title="Uitleg" icon={InfoIcon} headingLevel={2}>
+          <Column>
+            <Paragraph>
+              Vul dit formulier pas in als de brief is verstuurd.
+            </Paragraph>
+            <MultipleSummonsHelp />
+          </Column>
+        </Card>
       }
     >
       <SelectControl<FormValues>
@@ -133,7 +142,6 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
         ]}
         registerOptions={{ required: "Kies een aanschrijving." }}
       />
-      <MultipleSummonsHelp />
       <TextInputControl<FormValues>
         name="number_of_accommodations"
         label="Aantal gesloten logiesverblijven"

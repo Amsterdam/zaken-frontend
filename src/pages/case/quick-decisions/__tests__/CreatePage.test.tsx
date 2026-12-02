@@ -1,6 +1,12 @@
 // The routes hand their titles to the breadcrumbs and the tab title.
 import "@/router/routes"
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import { MemoryRouter, Route, Routes, useLocation } from "react-router"
 import { ToastProvider } from "@/components/toasts/ToastProvider"
 import CreatePage from "../CreatePage"
@@ -20,6 +26,7 @@ vi.mock("@/api/hooks", () => ({
         suffix_letter: null,
         suffix: "H",
         postal_code: "1011PN",
+        bag_id: "0363010000000001",
         full_address: "Amstel 1-H, 1011PN Amsterdam",
       },
       workflows: [
@@ -116,6 +123,31 @@ describe("the page to process a quick decision", () => {
     expect(screen.getByText("Amstel 1-H, 1011PN Amsterdam")).toBeTruthy()
     expect(screen.getByText("Voornemen boete")).toBeTruthy()
     expect(screen.getByText(/^Jan de Vries/)).toBeTruthy()
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+  })
+
+  it("says beside the form what the decision follows from", () => {
+    renderPage()
+
+    const aside = within(screen.getByRole("complementary"))
+    expect(
+      aside.getByRole("heading", {
+        level: 2,
+        name: "Besluit naar aanleiding van",
+      }),
+    ).toBeTruthy()
+    expect(aside.getByText("Voornemen boete")).toBeTruthy()
   })
 
   it("says so when there is no summon", () => {

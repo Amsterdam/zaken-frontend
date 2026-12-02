@@ -7,7 +7,7 @@ import {
 import { useCase, useCreateDecision, useDecisionTypes } from "@/api/hooks"
 import { CaseFormPage } from "@/components/case/CaseFormPage/CaseFormPage"
 import { useAfterCaseFormSubmit } from "../useAfterCaseFormSubmit"
-import DecisionHeader, { type Workflow } from "./components/DecisionHeader"
+import DecisionSummon, { type Workflow } from "./components/DecisionSummon"
 
 type Props = {
   id: components["schemas"]["CaseDetail"]["id"]
@@ -25,7 +25,7 @@ const DECISION_TYPE_WITH_EXPLANATION = 9
 
 /** The page to say which decision was made on a case, and its sanction. */
 const DecisionForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
-  const { data: caseItem } = useCase(id)
+  const { data: caseItem, isLoading } = useCase(id)
   const { data: types } = useDecisionTypes(caseItem?.theme.id)
   const { mutateAsync: createDecision, isPending } = useCreateDecision(id)
   const afterSubmit = useAfterCaseFormSubmit(id)
@@ -65,11 +65,12 @@ const DecisionForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
       form={form}
       onSubmit={onSubmit}
       isPending={isPending}
-      intro={
-        <DecisionHeader
+      aside={
+        <DecisionSummon
           caseId={id}
           caseUserTaskId={caseUserTaskId}
           workflows={(caseItem?.workflows ?? []) as unknown as Workflow[]}
+          isLoadingCase={isLoading}
         />
       }
     >

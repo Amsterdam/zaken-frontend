@@ -1,6 +1,12 @@
 // The routes hand their titles to the breadcrumbs and the tab title.
 import "@/router/routes"
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import { MemoryRouter, Route, Routes, useLocation } from "react-router"
 import { ToastProvider } from "@/components/toasts/ToastProvider"
 import CreatePage from "../CreatePage"
@@ -15,6 +21,8 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1, name: themeName },
       address: {
+        bag_id: "0363010000000001",
+        full_address: "Amstel 1-H, 1011PN Amsterdam",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -123,6 +131,34 @@ describe("the page to give the feedback of a debrief", () => {
     ).toBeTruthy()
     // Nuisance is only asked for Vakantieverhuur.
     expect(screen.queryByLabelText(/^Overlast geconstateerd/)).toBeNull()
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+    // There is nothing to show beside the form.
+    expect(screen.queryByRole("complementary")).toBeNull()
+  })
+
+  it("asks about nuisance under a heading", () => {
+    renderPage()
+
+    const nuisance = within(screen.getByRole("group", { name: "Overlast" }))
+    expect(nuisance.getByLabelText(/^Overlast geconstateerd/)).toBeTruthy()
+  })
+
+  it("leaves the heading out with the question about nuisance", () => {
+    themeName = "Kamerverhuur"
+    renderPage()
+
+    expect(screen.queryByRole("group", { name: "Overlast" })).toBeNull()
   })
 
   it("lists what is wrong when saved empty", async () => {

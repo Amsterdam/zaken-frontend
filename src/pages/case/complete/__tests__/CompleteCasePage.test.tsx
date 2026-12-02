@@ -14,6 +14,7 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1 },
       address: {
+        bag_id: "0363010000000001",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -85,6 +86,20 @@ const explain = (text: string) =>
 describe("the page to close a case", () => {
   beforeEach(() => {
     closeCase.mockReset().mockResolvedValue({})
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+    // There is nothing to show beside the form.
+    expect(screen.queryByRole("complementary")).toBeNull()
   })
 
   it("shows the case and asks why it is closed", () => {
