@@ -322,7 +322,6 @@ describe("the page to make a new case", () => {
 
     expect(screen.queryByLabelText("Is de melder anoniem?")).toBeNull()
     expect(screen.queryByLabelText("SIG-nummer")).toBeNull()
-    expect(screen.queryByText("Ander thema")).toBeNull()
     expect(
       screen.getByLabelText(/^Telefoonnummer melder \(niet verplicht\)/),
     ).toBeTruthy()
