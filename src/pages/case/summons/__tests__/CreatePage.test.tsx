@@ -20,6 +20,8 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1, name: "Vakantieverhuur" },
       address: {
+        bag_id: "0363010000000001",
+        full_address: "Amstel 1-H, 1011PN Amsterdam",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -115,6 +117,35 @@ describe("the page to process a summon", () => {
     expect(
       screen.queryByLabelText(/^Aantal gesloten logiesverblijven/),
     ).toBeNull()
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+  })
+
+  it("explains beside the form when to fill it in", () => {
+    renderPage()
+
+    const aside = within(screen.getByRole("complementary"))
+    expect(
+      aside.getByRole("heading", { level: 2, name: "Uitleg" }),
+    ).toBeTruthy()
+    expect(
+      aside.getByText("Vul dit formulier pas in als de brief is verstuurd."),
+    ).toBeTruthy()
+    expect(
+      aside.getByRole("button", {
+        name: "Meer dan één aanschrijving opgesteld?",
+      }),
+    ).toBeTruthy()
   })
 
   it("lists what is wrong, also in the fields of a person", async () => {

@@ -21,6 +21,8 @@ vi.mock("@/api/hooks", () => ({
       id: 12,
       theme: { id: 1, name: themeName },
       address: {
+        bag_id: "0363010000000001",
+        full_address: "Amstel 1-H, 1011PN Amsterdam",
         street_name: "Amstel",
         number: 1,
         suffix_letter: null,
@@ -74,13 +76,43 @@ const type = (label: RegExp, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } })
 const fillRequired = () => {
   type(/^SIG-nummer/, "123456")
-  type(/^Korte samenvatting melding/, "Toeristen met koffers.")
+  type(/^Korte samenvatting van de melding/, "Toeristen met koffers.")
 }
 
 describe("the page to process a report of a citizen", () => {
   beforeEach(() => {
     themeName = "Vakantieverhuur"
     createCitizenReport.mockReset().mockResolvedValue({})
+  })
+
+  it("shows the address of the case beside the title, instead of a summary", () => {
+    renderPage()
+
+    expect(
+      screen
+        .getByRole("link", { name: "Amstel 1-H, 1011PN Amsterdam" })
+        .getAttribute("href"),
+    ).toBe("/adres/0363010000000001")
+    expect(screen.getByRole("button", { name: "Adres kopiëren" })).toBeTruthy()
+    expect(screen.queryByText("Zaakgegevens")).toBeNull()
+    // There is nothing to show beside the form.
+    expect(screen.queryByRole("complementary")).toBeNull()
+  })
+
+  it("asks about nuisance under a heading", () => {
+    renderPage()
+
+    const nuisance = within(screen.getByRole("group", { name: "Overlast" }))
+    expect(
+      nuisance.getByLabelText(/^De melding gaat over overlast/),
+    ).toBeTruthy()
+  })
+
+  it("leaves the heading out with the question about nuisance", () => {
+    themeName = "Kamerverhuur"
+    renderPage()
+
+    expect(screen.queryByRole("group", { name: "Overlast" })).toBeNull()
   })
 
   it("lists what is wrong when saved empty", async () => {
@@ -131,14 +163,14 @@ describe("the page to process a report of a citizen", () => {
     type(/^Telefoonnummer melder/, "06123")
     type(/^E-mailadres melder/, "jansen")
     fillRequired()
-    fireEvent.click(screen.getByLabelText(/^Betreft overlast/))
+    fireEvent.click(screen.getByLabelText(/^De melding gaat over overlast/))
     fireEvent.click(screen.getByLabelText("Ja, er is een advertentie"))
     type(/^Link 1/, "airbnb.nl/rooms/1")
     submit()
 
     // What is filled in wrong, is said.
     for (const message of [
-      "Gebruik 10 cijfers zonder spaties of streepjes",
+      "Vul 10 cijfers in, zonder spaties of streepjes.",
       "Vul een geldig e-mailadres in.",
       "Link 1 is geen geldige url.",
     ]) {
@@ -175,7 +207,7 @@ describe("the page to process a report of a citizen", () => {
     renderPage()
     fireEvent.click(screen.getByLabelText("Ja, er is een advertentie"))
     const links = () =>
-      within(screen.getByRole("group", { name: "Link(s) naar de advertentie" }))
+      within(screen.getByRole("group", { name: "Links naar de advertentie" }))
 
     expect(links().queryByRole("button", { name: /verwijderen$/ })).toBeNull()
 
@@ -194,7 +226,7 @@ describe("the page to process a report of a citizen", () => {
     renderPage()
 
     expect(screen.queryByText("Is er een advertentie bekend?")).toBeNull()
-    expect(screen.queryByLabelText(/^Betreft overlast/)).toBeNull()
+    expect(screen.queryByLabelText(/^De melding gaat over overlast/)).toBeNull()
 
     fireEvent.click(screen.getByLabelText("Ja, de melder is anoniem"))
     fillRequired()

@@ -1,29 +1,20 @@
 import { useParams } from "react-router"
-import {
-  Badge,
-  Column,
-  Grid,
-  Row,
-  Skeleton,
-  StandaloneLink,
-} from "@amsterdam/design-system-react"
+import { Badge, Column, Grid, Row } from "@amsterdam/design-system-react"
 import {
   FolderIcon,
   GavelIcon,
   HistoryIcon,
   LockClosedIcon,
-  MapMarkerIcon,
   SuitcaseIcon,
 } from "@amsterdam/design-system-react-icons"
 import { DefaultLayout } from "@/components/DefaultLayout/DefaultLayout"
 import { PageHeading } from "@/components/PageHeading/PageHeading"
-import { RouterLink } from "@/components/DefaultLayout/RouterLink"
 import { Card } from "@/components/Card/Card"
-import { CopyButton } from "@/components/CopyButton/CopyButton"
 import { HeadingWithIcon } from "@/components/HeadingWithIcon/HeadingWithIcon"
 import useHasPermission, {
   SENSITIVE_CASE_PERMISSION,
 } from "@/hooks/useHasPermission"
+import { CaseAddress } from "@/components/case/CaseAddress/CaseAddress"
 import CaseDetails from "@/components/case/CaseDetails/CaseDetails"
 import CaseNuisanceAlert from "@/components/case/CaseNuisanceAlert/CaseNuisanceAlert"
 import CaseSensitiveAddressAlert from "@/components/case/CaseSensitiveAddressAlert/CaseSensitiveAddressAlert"
@@ -57,9 +48,6 @@ const DetailsPage: React.FC = () => {
   // The request failed otherwise (the error is shown as a message).
   if (!isLoading && !exists) return <NotFoundPage />
 
-  const address = caseItem?.address?.full_address
-  const bagId = caseItem?.address?.bag_id
-
   return (
     <DefaultLayout>
       <PageHeading>
@@ -83,32 +71,7 @@ const DetailsPage: React.FC = () => {
                 />
               )}
             </Row>
-            {isLoading ? (
-              <Skeleton style={{ flex: "0 1 20rem" }}>
-                <Skeleton.Paragraph lines={1} />
-              </Skeleton>
-            ) : (
-              address &&
-              bagId && (
-                <Row gap="x-small" alignVertical="center">
-                  {/* The address is the way to the other cases and the details of the address. */}
-                  <StandaloneLink
-                    linkComponent={RouterLink}
-                    href={`/adres/${bagId}`}
-                    // A map marker: it is an address, not "the next step".
-                    icon={MapMarkerIcon}
-                  >
-                    {address}
-                  </StandaloneLink>
-                  {/* A link is hard to select, so long street names needn't be typed over. */}
-                  <CopyButton
-                    text={address}
-                    label="Adres kopiëren"
-                    copiedTitle="Adres gekopieerd"
-                  />
-                </Row>
-              )
-            )}
+            <CaseAddress address={caseItem?.address} isLoading={isLoading} />
           </Row>
           {/* Warnings about the case come before its facts. */}
           <CaseSensitiveAddressAlert

@@ -76,13 +76,13 @@ export const ReportFields: React.FC<Props> = ({
             <TextInputControl<ReportValues>
               name="reporter_phone"
               label="Telefoonnummer melder"
-              description="Voer 10 cijfers in, zonder spaties of streepjes"
+              description="Vul 10 cijfers in, zonder spaties of streepjes."
               type="tel"
               size={PHONE_SIZE}
               registerOptions={{
                 pattern: {
                   value: /^\s*[0-9]{10}\s*$/,
-                  message: "Gebruik 10 cijfers zonder spaties of streepjes",
+                  message: "Vul 10 cijfers in, zonder spaties of streepjes.",
                 },
               }}
               inFieldSet
@@ -122,19 +122,22 @@ export const ReportFields: React.FC<Props> = ({
       )}
       <TextAreaControl<ReportValues>
         name="description_citizenreport"
-        label="Korte samenvatting melding"
-        description="Deze gegevens worden ook in TOP opgenomen voor de toezichthouder."
+        label="Korte samenvatting van de melding"
+        description="De toezichthouder ziet deze samenvatting ook in TOP."
         rows={4}
         registerOptions={{
           required: "Vul een samenvatting van de melding in.",
         }}
       />
-      <CheckboxControl<ReportValues>
-        name="nuisance"
-        label="Betreft overlast"
-        description="Vink aan als de melding over overlast gaat, zoals geluid, lawaai, stank en vuil."
-        shouldShow={asksNuisance}
-      />
+      {asksNuisance && (
+        <FieldSet legend="Overlast">
+          <CheckboxControl<ReportValues>
+            name="nuisance"
+            label="De melding gaat over overlast"
+            description="Bijvoorbeeld geluid, stank of vuil."
+          />
+        </FieldSet>
+      )}
     </>
   )
 }

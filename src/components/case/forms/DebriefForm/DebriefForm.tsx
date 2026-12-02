@@ -1,4 +1,5 @@
 import { useForm, useWatch } from "react-hook-form"
+import { FieldSet } from "@amsterdam/design-system-react"
 import {
   CheckboxControl,
   RadioControl,
@@ -111,12 +112,15 @@ const DebriefCreateForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
         registerOptions={{ required: "Kies een thema." }}
         shouldShow={toOtherTheme}
       />
-      <CheckboxControl<FormValues>
-        name="nuisance_detected"
-        label="Overlast geconstateerd"
-        description="Vink aan als er overlast is geconstateerd, zoals geluid, lawaai, stank en vuil."
-        shouldShow={themeName === "Vakantieverhuur"}
-      />
+      {themeName === "Vakantieverhuur" && (
+        <FieldSet legend="Overlast">
+          <CheckboxControl<FormValues>
+            name="nuisance_detected"
+            label="Overlast geconstateerd"
+            description="Bijvoorbeeld geluid, stank of vuil."
+          />
+        </FieldSet>
+      )}
       <TextAreaControl<FormValues>
         name="feedback"
         label="Korte toelichting"

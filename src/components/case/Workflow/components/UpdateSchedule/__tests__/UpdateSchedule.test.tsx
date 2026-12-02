@@ -109,17 +109,19 @@ describe("the urgency of the visit of a case", () => {
         .getAllByRole("combobox")
         .map(({ id }) => id),
     ).toEqual(["priority", "week_segment", "day_segment"])
-    expect(select(/^Wat is de urgentie/).className).toContain("select")
+    expect(select(/^Hoe urgent is het bezoek/).className).toContain("select")
     expect(select(/^Op welke dagen/).value).toBe("1")
-    expect(select(/^Tijdens welk dagdeel/).value).toBe("2")
-    expect(select(/^Wat is de urgentie/).value).toBe("2")
-    expect(
-      dialog().getByLabelText<HTMLInputElement>("Vanaf vandaag").checked,
-    ).toBe(true)
+    expect(select(/^Op welk dagdeel/).value).toBe("2")
+    expect(select(/^Hoe urgent is het bezoek/).value).toBe("2")
+    expect(dialog().getByLabelText<HTMLInputElement>("Vandaag").checked).toBe(
+      true,
+    )
     expect(dialog().queryByLabelText(/^Vanaf welke datum/)).toBeNull()
 
     fireEvent.change(select(/^Op welke dagen/), { target: { value: "2" } })
-    fireEvent.change(select(/^Wat is de urgentie/), { target: { value: "1" } })
+    fireEvent.change(select(/^Hoe urgent is het bezoek/), {
+      target: { value: "1" },
+    })
     await save()
 
     await waitFor(() =>
@@ -140,7 +142,7 @@ describe("the urgency of the visit of a case", () => {
     open()
     await waitFor(() => expect(saveButton().disabled).toBe(false))
 
-    fireEvent.click(dialog().getByLabelText("Vanaf een specifieke datum"))
+    fireEvent.click(dialog().getByLabelText("Een andere datum"))
     const date =
       await dialog().findByLabelText<HTMLInputElement>(/^Vanaf welke datum/)
     // Today is filled in, so there is something to save right away.
@@ -175,7 +177,7 @@ describe("the urgency of the visit of a case", () => {
       dialog().getByLabelText<HTMLInputElement>(/^Vanaf welke datum/).value,
     ).toBe(dayjs(visitFrom).format("YYYY-MM-DD"))
 
-    fireEvent.click(dialog().getByLabelText("Vanaf vandaag"))
+    fireEvent.click(dialog().getByLabelText("Vandaag"))
     await save()
 
     await waitFor(() => expect(updateSchedule).toHaveBeenCalled())

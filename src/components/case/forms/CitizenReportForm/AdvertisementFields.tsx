@@ -38,7 +38,7 @@ export const AdvertisementFields: React.FC<Props> = ({
         }}
       />
       {advertisement === YES && (
-        <FieldSet legend="Link(s) naar de advertentie">
+        <FieldSet legend="Links naar de advertentie">
           <Column>
             {advertisements.fields.map((field, index) => {
               const number = index + 1
