@@ -90,4 +90,16 @@ describe("DefaultLayout (via the 404 page)", () => {
     expect(screen.getByRole("status").textContent).toBe("/taken")
     window.sessionStorage.clear()
   })
+
+  it("leaves a click with Ctrl to the browser, for a new tab with the filters", () => {
+    window.sessionStorage.setItem("zaken.casesFilters", "thema=Kamerverhuur")
+    renderPage()
+
+    const link = sideMenu().getByRole("link", { name: /^Zaken/ })
+    expect(link.getAttribute("href")).toBe("/zaken?thema=Kamerverhuur")
+
+    fireEvent.click(link, { ctrlKey: true })
+    expect(screen.getByRole("status").textContent).toBe("/bestaat-niet")
+    window.sessionStorage.clear()
+  })
 })

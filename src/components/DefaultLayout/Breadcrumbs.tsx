@@ -1,8 +1,7 @@
-import { type MouseEvent } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useLocation } from "react-router"
 import { Breadcrumb } from "@amsterdam/design-system-react"
 import { getTitledRoutes } from "@/router/routeTitles"
-import { type LinkState } from "./RouterLink"
+import { type LinkState, PlainRouterLink } from "./RouterLink"
 
 type Item = { title: string; href: string }
 
@@ -17,7 +16,6 @@ type Item = { title: string; href: string }
  * PageHeading), as in the examples of the Amsterdam Design System.
  */
 export function Breadcrumbs() {
-  const navigate = useNavigate()
   const { pathname, state } = useLocation()
   const path = getTitledRoutes(pathname)
 
@@ -33,15 +31,10 @@ export function Breadcrumbs() {
       ? [path[0], { title: fromPage.title, href: from }, path[path.length - 1]]
       : path
 
-  const navigateTo = (href: string) => (event: MouseEvent) => {
-    event.preventDefault()
-    navigate(href)
-  }
-
   return (
     <Breadcrumb>
       {items.map(({ title, href }) => (
-        <Breadcrumb.Link key={href} href={href} onClick={navigateTo(href)}>
+        <Breadcrumb.Link key={href} href={href} linkComponent={PlainRouterLink}>
           {title}
         </Breadcrumb.Link>
       ))}

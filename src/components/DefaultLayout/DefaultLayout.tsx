@@ -1,5 +1,5 @@
 import { type MouseEvent, type ReactNode } from "react"
-import { useNavigate } from "react-router"
+import { useLocation } from "react-router"
 import { useAuth } from "react-oidc-context"
 import {
   Grid,
@@ -24,7 +24,7 @@ import { getLastCasesSearch } from "@/components/cases/useCasesFilters"
 import { getLastTasksSearch } from "@/components/tasks/useTasksFilters"
 import { env } from "@/config/env"
 import { Footer } from "./Footer"
-import { RouterLink } from "./RouterLink"
+import { PlainRouterLink, RouterLink } from "./RouterLink"
 
 type MenuItem = {
   href: string
@@ -78,7 +78,7 @@ type Props = {
  */
 export function DefaultLayout({ children }: Props) {
   const auth = useAuth()
-  const navigate = useNavigate()
+  const { pathname, search } = useLocation()
   const { data: me } = useUsersMe()
 
   const visibleMenuItems = menuItems.filter(
@@ -86,14 +86,15 @@ export function DefaultLayout({ children }: Props) {
       permission === undefined || me?.permissions.includes(permission),
   )
 
-  const onClickItem =
-    ({ href, getLastSearch }: MenuItem) =>
-    (event: MouseEvent) => {
-      event.preventDefault()
-      // Straight to the overview with your filters, not by way of the page
-      // without them.
-      navigate({ pathname: href, search: getLastSearch?.() ?? "" })
-    }
+  // Straight to the overview with your filters, not by way of the page
+  // without them. In the href, so a new tab gets them too. On the overview
+  // itself the filters in the URL are the ones you have.
+  const itemHref = ({ href, getLastSearch }: MenuItem) => {
+    if (!getLastSearch) return href
+    const lastSearch = href === pathname ? search : getLastSearch()
+    if (!lastSearch) return href
+    return `${href}${lastSearch.startsWith("?") ? "" : "?"}${lastSearch}`
+  }
 
   const onSignOut = (event: MouseEvent) => {
     event.preventDefault()
@@ -105,9 +106,9 @@ export function DefaultLayout({ children }: Props) {
       {visibleMenuItems.map((item) => (
         <Menu.Link
           key={item.href}
-          href={item.href}
+          href={itemHref(item)}
           icon={item.icon}
-          onClick={onClickItem(item)}
+          linkComponent={PlainRouterLink}
         >
           {item.label}
         </Menu.Link>
