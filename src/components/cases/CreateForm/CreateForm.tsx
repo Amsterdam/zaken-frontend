@@ -365,7 +365,7 @@ const CreateForm: React.FC<Props> = ({ bagId, tonId }) => {
           name="mma_number"
           label="MMA-nummer"
           // The keyboard for numbers.
-          attributes={{ inputMode: "numeric" }}
+          inputMode="numeric"
           size={MMA_NUMBER_SIZE}
           registerOptions={{
             required: "Vul het MMA-nummer in.",

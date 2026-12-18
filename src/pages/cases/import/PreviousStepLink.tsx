@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router"
+import { useLinkClickHandler } from "react-router"
 import { StandaloneLink } from "@amsterdam/design-system-react"
 import { ChevronBackwardIcon } from "@amsterdam/design-system-react-icons"
 import type { ImportLocationState } from "@/pages/cases/import/importLocationState"
@@ -17,17 +17,12 @@ type Props = {
  * starts at that step without it.
  */
 export const PreviousStepLink: React.FC<Props> = ({ to, state }) => {
-  const navigate = useNavigate()
+  // Like a Link of React Router: a click with Ctrl, Cmd or the middle button
+  // opens a new tab.
+  const onClick = useLinkClickHandler(to, { state })
 
   return (
-    <StandaloneLink
-      href={to}
-      icon={ChevronBackwardIcon}
-      onClick={(event) => {
-        event.preventDefault()
-        navigate(to, { state })
-      }}
-    >
+    <StandaloneLink href={to} icon={ChevronBackwardIcon} onClick={onClick}>
       Vorige stap
     </StandaloneLink>
   )

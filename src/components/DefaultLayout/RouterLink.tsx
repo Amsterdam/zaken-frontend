@@ -21,3 +21,11 @@ export function RouterLink({ href, ...props }: Props) {
 
   return <Link to={href} state={state} {...props} />
 }
+
+/**
+ * Like RouterLink, but without the page you leave: for the menu and the
+ * breadcrumbs, whose pages have their own breadcrumbs.
+ */
+export function PlainRouterLink({ href, ...props }: Props) {
+  return <Link to={href} {...props} />
+}

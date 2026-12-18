@@ -6,7 +6,7 @@ import { queryClient } from "@/api/queryClient"
 import { hasAuthParams, useAuth } from "react-oidc-context"
 import { router } from "@/router"
 import { ToastProvider } from "@/components/toasts/ToastProvider"
-import { AmsterdamCrossSpinner } from "@/components/spinners/AmsterdamCrossSpinner/AmsterdamCrossSpinner"
+import { PageSpinner } from "@/components/PageSpinner/PageSpinner"
 import { FullScreenWrapper } from "@/components/FullScreenWrapper/FullScreenWrapper"
 
 const App = () => {
@@ -32,7 +32,7 @@ const App = () => {
   }, [auth])
 
   if (auth.isLoading) {
-    return <AmsterdamCrossSpinner />
+    return <PageSpinner />
   }
 
   if (auth.error) {

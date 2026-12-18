@@ -147,7 +147,7 @@ const SummonForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
         label="Aantal gesloten logiesverblijven"
         size={NUMBER_SIZE}
         // The keyboard for numbers.
-        attributes={{ inputMode: "numeric" }}
+        inputMode="numeric"
         registerOptions={{
           required: "Vul het aantal gesloten logiesverblijven in.",
           pattern: {

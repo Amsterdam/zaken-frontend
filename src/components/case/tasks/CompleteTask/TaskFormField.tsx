@@ -69,7 +69,7 @@ export const TaskFormField: React.FC<Props> = ({ field }) => {
           label={label}
           // The design system has no number field: a text field with the
           // keyboard for numbers, that only takes a number.
-          attributes={{ inputMode: "decimal" }}
+          inputMode="decimal"
           registerOptions={{
             required: required && "Vul een getal in.",
             pattern: { value: NUMBER, message: "Vul een getal in." },
