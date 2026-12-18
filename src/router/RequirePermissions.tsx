@@ -1,5 +1,5 @@
 import { Outlet } from "react-router"
-import { AmsterdamCrossSpinner } from "@/components/spinners/AmsterdamCrossSpinner/AmsterdamCrossSpinner"
+import { PageSpinner } from "@/components/PageSpinner/PageSpinner"
 import useHasPermission from "@/hooks/useHasPermission"
 import NotAuthorizedPage from "@/pages/auth/NotAuthorizedPage"
 
@@ -17,7 +17,7 @@ export default function RequirePermissions({ requiredPermissions }: Props) {
   const [hasPermission, isBusy] = useHasPermission(requiredPermissions)
 
   if (isBusy) {
-    return <AmsterdamCrossSpinner />
+    return <PageSpinner />
   }
 
   if (!hasPermission) {

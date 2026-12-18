@@ -77,9 +77,9 @@ describe("the routes", () => {
       isLoading = true
       renderAt("/invorderingen")
 
-      expect(
-        screen.getByRole("status", { name: "De pagina wordt geladen" }),
-      ).toBeTruthy()
+      expect(screen.getByRole("status").textContent).toBe(
+        "De pagina wordt geladen",
+      )
       expect(screen.queryByRole("heading")).toBeNull()
     })
 
