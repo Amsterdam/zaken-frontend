@@ -109,7 +109,7 @@ export const ReportFields: React.FC<Props> = ({
           label="SIG-nummer"
           description="Voeg het SIG-meldingsnummer toe om de melding eenvoudig terug te vinden."
           // The keyboard for numbers.
-          attributes={{ inputMode: "numeric" }}
+          inputMode="numeric"
           size={SIG_NUMBER_SIZE}
           registerOptions={{
             required: "Vul het SIG-nummer in.",

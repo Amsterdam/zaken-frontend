@@ -93,7 +93,7 @@ const DecisionForm: React.FC<Props> = ({ id, caseUserTaskId }) => {
         size={10}
         description="Vul alleen cijfers in, geen punten, komma's of tekens."
         // The keyboard for numbers.
-        attributes={{ inputMode: "numeric" }}
+        inputMode="numeric"
         registerOptions={{
           required: "Vul het bedrag in.",
           pattern: {
