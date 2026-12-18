@@ -96,9 +96,8 @@ const ImportCaseDataPage: React.FC = () => {
           forThemes === null ||
           (themeName !== undefined && forThemes.includes(themeName)),
       )
-      .map(({ value, label }) => ({ label, value }))
-      // The start first, the steps on alphabet.
-      .sort((a, b) => a.label.localeCompare(b.label, "nl")),
+      // The start first, the steps in the order of the backend (of the process).
+      .map(({ value, label }) => ({ label, value })),
   ]
   const reasonName = reasonOptions.find(({ id }) => String(id) === reason)?.name
 
@@ -187,7 +186,7 @@ const ImportCaseDataPage: React.FC = () => {
       <RadioControl<FormValues>
         name="jump_to"
         label="Bij welke processtap beginnen de zaken?"
-        description="Standaard beginnen nieuwe zaken bij de eerste processtap, bijvoorbeeld 'Bepalen processtap'. Je kunt er ook voor kiezen om stappen over te slaan en de zaken later in het proces te laten beginnen, bijvoorbeeld bij de debrief of de aanschrijving."
+        description="Standaard beginnen nieuwe zaken bij de eerste processtap, bijvoorbeeld 'Bepalen processtap'. Je kunt er ook voor kiezen om stappen over te slaan en de zaken later in het proces te laten beginnen, bijvoorbeeld bij de debrief of de aanschrijving. Kies je het huisbezoek, dan wordt dit meteen ingepland met standaardwaarden: doordeweeks, overdag en prioriteit normaal."
         options={startOptions}
         registerOptions={{
           required: "Kies bij welke processtap de zaken beginnen.",

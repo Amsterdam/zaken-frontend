@@ -40,17 +40,22 @@ vi.mock("@/api/hooks", async (importOriginal) => ({
   useProjects: () => ({ data: { results: [{ id: 21, name: "Project A" }] } }),
   useSubjects: () => ({ data: { results: [{ id: 31, name: "Onderwerp A" }] } }),
   useAllowedJumpWorkflows: () => ({
-    // Not on alphabet, as the backend may give them.
+    // In the order of the process, as the backend gives them: not on alphabet.
     data: [
       {
-        value: "unoccupied",
-        label: "Leegstandsmelding",
-        themes: ["Leegstand"],
+        value: "visit",
+        label: "Huisbezoek",
+        themes: null,
       },
       {
         value: "debrief",
         label: "Debrief",
         themes: null,
+      },
+      {
+        value: "unoccupied",
+        label: "Leegstandsmelding",
+        themes: ["Leegstand"],
       },
     ],
   }),
@@ -210,7 +215,7 @@ describe("ImportCaseDataPage (step 3)", () => {
     expect(screen.getByRole("radio", { name: "Debrief" })).toBeTruthy()
   })
 
-  it("offers the steps on alphabet, after the start", () => {
+  it("offers the steps in the order of the backend, after the start", () => {
     renderPage()
 
     const steps = within(
@@ -220,7 +225,7 @@ describe("ImportCaseDataPage (step 3)", () => {
     )
       .getAllByRole("radio")
       .map((radio) => radio.getAttribute("value"))
-    expect(steps).toEqual(["start", "debrief", "unoccupied"])
+    expect(steps).toEqual(["start", "visit", "debrief", "unoccupied"])
   })
 
   it("offers a step of one theme only for that theme", () => {
